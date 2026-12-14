@@ -1,0 +1,511 @@
+:root {
+  --cream: #ece2d7;
+  --ink: #141312;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --serif: 'Young Serif', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
+p {
+  margin: 0;
+}
+
+/* ───── the screen: the color, full size ───── */
+.screen {
+  --fg: var(--cream);
+  --on-fg: var(--ink);
+  --side: 64px;
+  position: relative;
+  height: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  color: var(--fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.screen.on-light {
+  --fg: var(--ink);
+  --on-fg: var(--cream);
+}
+
+.logo {
+  position: absolute;
+  left: var(--side);
+  top: 52px;
+  width: 194px;
+  height: auto;
+  display: block;
+}
+
+/* ───── codes ───── */
+.codes,
+.shout {
+  position: absolute;
+  left: var(--side);
+  bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.codes {
+  gap: 12px;
+}
+
+.label,
+.link,
+.hint {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.for-touch {
+  display: none;
+}
+
+.hex {
+  display: block;
+  font-weight: 300;
+  font-size: 184px;
+  line-height: 184px;
+  letter-spacing: -9px;
+  white-space: nowrap;
+}
+
+.rgb,
+.code {
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 32px;
+}
+
+/* typing a start color */
+.input {
+  position: relative;
+  display: grid;
+  cursor: text;
+}
+
+.input > * {
+  grid-area: 1 / 1;
+}
+
+.input::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--fg);
+}
+
+.ghost {
+  visibility: hidden;
+  padding-right: 12px;
+}
+
+.typed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.caret {
+  width: 2px;
+  height: 150px;
+  background: var(--fg);
+  animation: blink 1s steps(1) infinite;
+}
+
+.field {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+  cursor: text;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ───── the copied phrase ───── */
+.shout {
+  gap: 16px;
+}
+
+.phrase {
+  font-family: var(--serif);
+  font-size: 168px;
+  line-height: 168px;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+/* ───── actions ───── */
+.actions {
+  position: absolute;
+  right: var(--side);
+  bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: default;
+}
+
+.rest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.play,
+.control,
+.speed {
+  border: 1px solid var(--fg);
+}
+
+.play {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.speed {
+  width: 176px;
+  height: 44px;
+  padding: 0 4px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.speed button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.speed button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.speed .value {
+  flex: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: text;
+}
+
+.speed .value.long {
+  font-size: 14px;
+}
+
+.speed input {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  caret-color: var(--fg);
+}
+
+.speed input::selection {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.control {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.control.on {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+.hint {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .control:hover .hint,
+  .control:focus-visible .hint {
+    opacity: 1;
+  }
+}
+
+/* ───── narrower desktops: smaller type, same layout ───── */
+@media (max-width: 1359px) {
+  .phrase {
+    font-size: 120px;
+    line-height: 120px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .hex {
+    font-size: 136px;
+    line-height: 136px;
+    letter-spacing: -7px;
+  }
+  .caret {
+    height: 110px;
+  }
+  .phrase {
+    font-size: 88px;
+    line-height: 88px;
+    letter-spacing: -1px;
+  }
+}
+
+/* ───── tablets (768 to 899): the desktop layout, one size down ───── */
+@media (min-width: 768px) and (max-width: 899px) {
+  .screen {
+    --side: 48px;
+  }
+  .logo {
+    top: 44px;
+  }
+  .codes,
+  .shout,
+  .actions {
+    bottom: 48px;
+  }
+
+  .hex {
+    font-size: 120px;
+    line-height: 120px;
+    letter-spacing: -6px;
+  }
+  .caret {
+    height: 98px;
+  }
+  .rgb,
+  .code {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .phrase {
+    font-size: 80px;
+    line-height: 80px;
+  }
+  .shout {
+    gap: 12px;
+  }
+
+  .play {
+    width: 144px;
+    height: 144px;
+  }
+  .play svg {
+    width: 56px;
+    height: 56px;
+  }
+  .speed {
+    width: 144px;
+  }
+}
+
+/* touch screens say "tap" */
+@media (hover: none) {
+  .for-mouse {
+    display: none;
+  }
+  .for-touch {
+    display: inline;
+  }
+}
+
+/* ───── phones ───── */
+@media (max-width: 767px) {
+  .screen {
+    --side: 24px;
+    --bottom: calc(54px + env(safe-area-inset-bottom));
+    min-height: 520px;
+  }
+
+  .logo {
+    top: 56px;
+    width: 149px;
+  }
+
+  .for-mouse {
+    display: none;
+  }
+  .for-touch {
+    display: inline;
+  }
+
+  .codes {
+    bottom: calc(var(--bottom) + 120px + 20px);
+    gap: 8px;
+  }
+  .shout {
+    bottom: calc(var(--bottom) + 120px + 36px);
+    gap: 10px;
+  }
+
+  .label,
+  .link {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .hex {
+    font-size: 60px;
+    line-height: 60px;
+    letter-spacing: -3px;
+  }
+  .rgb,
+  .code {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .link {
+    padding: 12px 0 16px;
+  }
+  .link svg {
+    width: 12px;
+    height: 12px;
+  }
+  .links {
+    column-gap: 20px;
+  }
+  .links .link + .link {
+    padding-top: 12px;
+  }
+  .ghost {
+    padding-right: 5px;
+  }
+  .typed {
+    gap: 4px;
+  }
+  .caret {
+    width: 1px;
+    height: 50px;
+  }
+  .phrase {
+    font-size: 50px;
+    line-height: 50px;
+    letter-spacing: -1px;
+  }
+
+  .actions {
+    left: var(--side);
+    bottom: var(--bottom);
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .play {
+    width: 120px;
+    height: 120px;
+  }
+  .play svg {
+    width: 48px;
+    height: 48px;
+  }
+  .rest {
+    gap: 12px;
+  }
+  .speed {
+    width: 144px;
+  }
+  .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .phrase {
+    font-size: 44px;
+    line-height: 44px;
+  }
+}
