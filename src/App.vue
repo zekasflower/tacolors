@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import AppIcon from './AppIcon.vue'
 import AppLogo from './AppLogo.vue'
 import { DEFAULT_SPEED, LAST, SPEEDS, SPEED_DIGITS, isLight, parseHex, toHex, toRgb } from './colors'
+import { type Mode, orders } from './order'
 import { playCopySound } from './sound'
 
 const PHRASES = ['Copied!', 'Got it!', 'Nice pick!', 'All yours!', 'Paste away!', 'Good eye!', 'Snagged!', 'One in 16M!']
@@ -11,6 +12,8 @@ const SHOUT_MS = 1400
 const color = ref(0)
 const playing = ref(false)
 const reversed = ref(false)
+// count: hex order. fade: black to white by brightness. wander: a Hilbert curve.
+const mode = ref<Mode>('count')
 const speed = ref(DEFAULT_SPEED)
 const customStart = ref<number | null>(null)
 
@@ -26,6 +29,7 @@ function restore() {
     if (whole(saved.rate, 10 ** SPEED_DIGITS - 1) && saved.rate >= 1) speed.value = saved.rate
     if (whole(saved.start, LAST)) customStart.value = saved.start
     reversed.value = saved.reversed === true
+    if (saved.mode === 'fade' || saved.mode === 'wander') mode.value = saved.mode
   } catch {
     // nothing saved, or storage is off
   }
@@ -34,7 +38,7 @@ function restore() {
 let lastSaved = ''
 function save() {
   // while a color is being typed, keep the one from before
-  const state = JSON.stringify({ color: editing.value ? before.color : color.value, rate: speed.value, start: customStart.value, reversed: reversed.value })
+  const state = JSON.stringify({ color: editing.value ? before.color : color.value, rate: speed.value, start: customStart.value, reversed: reversed.value, mode: mode.value })
   if (state === lastSaved) return
   lastSaved = state
   try {
@@ -49,8 +53,9 @@ const rgb = computed(() => toRgb(color.value))
 const light = computed(() => isLight(color.value))
 
 // ───── counting ─────
-const firstColor = () => (reversed.value ? LAST : 0)
-const lastColor = () => (reversed.value ? 0 : LAST)
+// the two ends of the chosen order; not always black and white
+const firstColor = () => orders[mode.value].colorAt(reversed.value ? LAST : 0)
+const lastColor = () => orders[mode.value].colorAt(reversed.value ? 0 : LAST)
 
 let frame = 0
 let lastTime = 0
@@ -66,8 +71,9 @@ function tick(now: number) {
   const steps = Math.floor(owed)
   if (!steps) return
   owed -= steps
-  const next = color.value + (reversed.value ? -steps : steps)
-  color.value = Math.min(LAST, Math.max(0, next))
+  const order = orders[mode.value]
+  const next = order.positionOf(color.value) + (reversed.value ? -steps : steps)
+  color.value = order.colorAt(Math.min(LAST, Math.max(0, next)))
   if (color.value === lastColor()) playing.value = false
 }
 
@@ -237,6 +243,12 @@ onBeforeUnmount(() => {
 <template>
   <main class="screen" :class="light ? 'on-light' : 'on-dark'" :style="{ backgroundColor: hex }" @click="onScreenClick">
     <AppLogo />
+
+    <div class="modes" role="group" aria-label="Order of the colors" @click.stop>
+      <button type="button" :class="{ on: mode === 'count' }" :aria-pressed="mode === 'count'" title="Count: in hex order, #000000, #000001, #000002…" @click="mode = 'count'">Count</button>
+      <button type="button" :class="{ on: mode === 'fade' }" :aria-pressed="mode === 'fade'" title="Fade: smoothly from black to white" @click="mode = 'fade'">Fade</button>
+      <button type="button" :class="{ on: mode === 'wander' }" :aria-pressed="mode === 'wander'" title="Wander: one tiny step at a time through neighboring colors" @click="mode = 'wander'">Wander</button>
+    </div>
 
     <section v-if="shout" class="shout" aria-live="polite">
       <p class="phrase">{{ shout.phrase }}</p>

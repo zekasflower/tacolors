@@ -75,6 +75,33 @@ p {
   display: block;
 }
 
+/* ───── count / fade switch ───── */
+.modes {
+  position: absolute;
+  right: var(--side);
+  top: 53px;
+  height: 36px;
+  padding: 3px;
+  display: flex;
+  border: 1px solid var(--fg);
+  border-radius: 18px;
+  cursor: default;
+}
+
+.modes button {
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.modes button.on {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
 /* ───── codes ───── */
 .codes,
 .shout {
@@ -355,6 +382,9 @@ p {
   .logo {
     top: 44px;
   }
+  .modes {
+    top: 45px;
+  }
   .codes,
   .shout,
   .actions {
@@ -416,6 +446,19 @@ p {
   .logo {
     top: 56px;
     width: 149px;
+  }
+  .modes {
+    top: 55px;
+    height: 32px;
+    border-radius: 16px;
+  }
+  /* tighter, so the three modes fit to the right of the logo */
+  .modes button {
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0;
   }
 
   .for-mouse {
@@ -500,6 +543,15 @@ p {
   }
   .hint {
     display: none;
+  }
+}
+
+/* too narrow for logo and modes side by side: modes go under the logo */
+@media (max-width: 374px) {
+  .modes {
+    top: 102px;
+    right: auto;
+    left: var(--side);
   }
 }
 
