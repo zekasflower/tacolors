@@ -134,6 +134,8 @@ let shoutTimer = 0
 let lastPhrase = ''
 
 async function copy(code: string) {
+  // before any waiting: phones only allow sound started straight from the tap
+  playCopySound()
   try {
     await navigator.clipboard.writeText(code)
   } catch {
@@ -150,7 +152,6 @@ async function copy(code: string) {
   while (phrase === lastPhrase) phrase = PHRASES[Math.floor(Math.random() * PHRASES.length)]
   lastPhrase = phrase
   shout.value = { phrase, code }
-  playCopySound()
   clearTimeout(shoutTimer)
   shoutTimer = window.setTimeout(() => (shout.value = null), SHOUT_MS)
 }

@@ -32,8 +32,11 @@ function note(at: number, freq: number) {
 /** Two soft marimba notes, C6 then G6. */
 export function playCopySound() {
   try {
-    ctx ??= new AudioContext()
-    if (ctx.state === 'suspended') void ctx.resume()
+    // older iPhones only have the prefixed name
+    const Context = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    ctx ??= new Context()
+    // suspended at first, and "interrupted" on iPhone after a call or a switch of apps
+    if (ctx.state !== 'running') void ctx.resume()
     const t = ctx.currentTime + 0.01
     note(t, 1046.5)
     note(t + 0.09, 1567.98)
